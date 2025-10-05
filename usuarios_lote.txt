@@ -1,0 +1,39 @@
+# Definir senha padrão
+$senhaPadrao = ConvertTo-SecureString "Password@" -AsPlainText -Force
+
+# Lista de usuários para ADM
+$usuariosADM = @(
+    @{Nome="joao.mendes"; NomeCompleto="João Mendes"},
+    @{Nome="maria.oliveira"; NomeCompleto="Maria Oliveira"}
+    @{Nome="heitor.p"; NomeCompleto="Heitor Pereira"}
+    @{Nome="lucas.o"; NomeCompleto="Lucas Oliveira"}
+)
+
+# Lista de usuários para VND
+$usuariosVENDAS = @(
+    @{Nome="carlos.ventania"; NomeCompleto="Carlos Ventania"},
+    @{Nome="ana.braga"; NomeCompleto="Ana Braga"}
+    @{Nome="julio.b"; NomeCompleto="Julio Balestrin"}
+    @{Nome="Renato.c"; NomeCompleto="Renato Cariane"}	
+)
+
+# Criar usuários na OU ADM
+
+foreach ($user in $usuariosADM) {
+    New-ADUser -Name $user.NomeCompleto `
+               -SamAccountName $user.Nome `
+               -AccountPassword $senhaPadrao `
+               -ChangePasswordAtLogon $false `
+               -Enabled $true `
+               -Path "OU=ADM,DC=home,DC=local"
+}
+
+# Criar usuários na OU VENDAS
+foreach ($user in $usuariosVENDAS) {
+    New-ADUser -Name $user.NomeCompleto `
+               -SamAccountName $user.Nome `
+               -AccountPassword $senhaPadrao `
+               -ChangePasswordAtLogon $false `
+               -Enabled $true `
+               -Path "OU=VENDAS,DC=home,DC=local"
+}
